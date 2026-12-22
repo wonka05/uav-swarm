@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="630" viewBox="0 0 1110 630" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b4048"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c5aa0"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b4a8f"/>
+    </marker>
+    <style>
+      .title { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; }
+      .folder { font-size: 12px; font-family: Consolas, Menlo, monospace; fill: #6e7781; }
+      .name { font-size: 14px; font-weight: 600; fill: #1f2328; }
+      .desc { font-size: 12px; fill: #57606a; }
+      .label { font-size: 12px; fill: #3b4048; font-weight: 600; }
+      .label-blue { font-size: 12px; fill: #2c5aa0; font-weight: 600; }
+      .box { fill: #ffffff; rx: 8; }
+      .flow { stroke: #3b4048; stroke-width: 1.8; fill: none; }
+      .train { stroke: #2c5aa0; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <!-- card -->
+  <rect x="1" y="1" width="1108" height="628" rx="16" fill="#fbfcfb" stroke="#e1e6e2"/>
+
+  <!-- legend -->
+  <line x1="30" y1="38" x2="66" y2="38" class="flow" marker-end="url(#arrow)"/>
+  <text x="74" y="42" class="desc">every step, in flight</text>
+  <line x1="220" y1="38" x2="256" y2="38" class="train" marker-end="url(#arrow-blue)"/>
+  <text x="264" y="42" class="desc">training only</text>
+
+  <!-- ============ SIMULATION ============ -->
+  <rect x="30" y="70" width="270" height="350" rx="12" fill="#eaf5ed" stroke="#8fc29e"/>
+  <text x="48" y="96" class="title" fill="#2f6b41">SIMULATION</text>
+  <text x="282" y="96" class="folder" text-anchor="end">env/</text>
+
+  <rect x="48" y="110" width="234" height="62" class="box" stroke="#8fc29e"/>
+  <text x="165" y="136" class="name" text-anchor="middle">Five drones</text>
+  <text x="165" y="156" class="desc" text-anchor="middle">movement · battery · sensor</text>
+
+  <rect x="48" y="195" width="234" height="62" class="box" stroke="#8fc29e"/>
+  <text x="165" y="221" class="name" text-anchor="middle">Forest map</text>
+  <text x="165" y="241" class="desc" text-anchor="middle">random trees, base, targets</text>
+
+  <rect x="48" y="280" width="234" height="62" class="box" stroke="#8fc29e"/>
+  <text x="165" y="306" class="name" text-anchor="middle">Rewards</text>
+  <text x="165" y="326" class="desc" text-anchor="middle">new ground, targets found</text>
+
+  <text x="165" y="392" class="desc" text-anchor="middle" font-style="italic">a new random forest every episode</text>
+
+  <!-- ============ LEARNING ============ -->
+  <rect x="420" y="70" width="270" height="350" rx="12" fill="#eaf0fa" stroke="#9db5df"/>
+  <text x="438" y="96" class="title" fill="#2c4f8a">LEARNING · MADDPG</text>
+  <text x="672" y="96" class="folder" text-anchor="end">agents/</text>
+
+  <rect x="438" y="110" width="234" height="62" class="box" stroke="#9db5df"/>
+  <text x="555" y="136" class="name" text-anchor="middle">Shared actor</text>
+  <text x="555" y="156" class="desc" text-anchor="middle">one policy flies every drone</text>
+
+  <rect x="432" y="198" width="246" height="210" rx="10" fill="none" stroke="#9db5df" stroke-dasharray="5 4"/>
+  <text x="446" y="217" class="desc" style="font-weight:600;fill:#2c4f8a">training only</text>
+  <text x="664" y="217" class="folder" text-anchor="end">training/</text>
+
+  <rect x="450" y="228" width="210" height="58" class="box" stroke="#9db5df"/>
+  <text x="555" y="252" class="name" text-anchor="middle">Five critics</text>
+  <text x="555" y="272" class="desc" text-anchor="middle">judge the whole swarm's moves</text>
+
+  <rect x="450" y="330" width="210" height="58" class="box" stroke="#9db5df"/>
+  <text x="555" y="354" class="name" text-anchor="middle">Replay buffer</text>
+  <text x="555" y="374" class="desc" text-anchor="middle">all five drones, same moment</text>
+
+  <!-- ============ MISSION LAYER ============ -->
+  <rect x="810" y="70" width="270" height="350" rx="12" fill="#fdf3e2" stroke="#e0b866"/>
+  <text x="828" y="96" class="title" fill="#8a5a0b">MISSION LAYER</text>
+  <text x="1062" y="96" class="folder" text-anchor="end">planning/</text>
+
+  <rect x="828" y="110" width="234" height="62" class="box" stroke="#e0b866"/>
+  <text x="945" y="136" class="name" text-anchor="middle">Mission controller</text>
+  <text x="945" y="156" class="desc" text-anchor="middle">decides who flies each drone</text>
+
+  <rect x="862" y="190" width="200" height="40" class="box" stroke="#e0b866"/>
+  <text x="962" y="215" class="desc" text-anchor="middle" style="fill:#1f2328">Coverage planner</text>
+  <rect x="862" y="238" width="200" height="40" class="box" stroke="#e0b866"/>
+  <text x="962" y="263" class="desc" text-anchor="middle" style="fill:#1f2328">Return home · batteries</text>
+  <rect x="862" y="286" width="200" height="40" class="box" stroke="#e0b866"/>
+  <text x="962" y="311" class="desc" text-anchor="middle" style="fill:#1f2328">Fires and intruders</text>
+  <line x1="845" y1="210" x2="862" y2="210" stroke="#e0b866" stroke-width="1.5"/>
+  <line x1="845" y1="258" x2="862" y2="258" stroke="#e0b866" stroke-width="1.5"/>
+  <line x1="845" y1="306" x2="862" y2="306" stroke="#e0b866" stroke-width="1.5"/>
+
+  <rect x="828" y="345" width="234" height="56" class="box" stroke="#e0b866"/>
+  <text x="945" y="368" class="name" text-anchor="middle">Safety check</text>
+  <text x="945" y="388" class="desc" text-anchor="middle">trees · map edge · spacing</text>
+
+  <!-- ============ TOOLS ============ -->
+  <rect x="30" y="478" width="1050" height="128" rx="12" fill="#f1eef8" stroke="#b9aedb"/>
+  <text x="48" y="503" class="title" fill="#5b4a8f">TOOLS</text>
+  <text x="1062" y="503" class="folder" text-anchor="end">evaluation/ · visualization/</text>
+
+  <rect x="48" y="520" width="234" height="62" class="box" stroke="#b9aedb"/>
+  <text x="165" y="546" class="name" text-anchor="middle">Evaluation</text>
+  <text x="165" y="566" class="desc" text-anchor="middle">100 unseen test maps</text>
+  <rect x="308" y="520" width="234" height="62" class="box" stroke="#b9aedb"/>
+  <text x="425" y="546" class="name" text-anchor="middle">Results report</text>
+  <text x="425" y="566" class="desc" text-anchor="middle">interactive HTML page</text>
+  <rect x="568" y="520" width="234" height="62" class="box" stroke="#b9aedb"/>
+  <text x="685" y="546" class="name" text-anchor="middle">2D dashboard</text>
+  <text x="685" y="566" class="desc" text-anchor="middle">pygame replay</text>
+  <rect x="828" y="520" width="234" height="62" class="box" stroke="#b9aedb"/>
+  <text x="945" y="546" class="name" text-anchor="middle">3D replay</text>
+  <text x="945" y="566" class="desc" text-anchor="middle">three.js, in the browser</text>
+
+  <!-- ============ FLOWS ============ -->
+  <!-- drones -> actor -> controller -->
+  <line x1="282" y1="141" x2="434" y2="141" class="flow" marker-end="url(#arrow)"/>
+  <text x="358" y="132" class="label" text-anchor="middle">observations</text>
+  <line x1="672" y1="141" x2="824" y2="141" class="flow" marker-end="url(#arrow)"/>
+  <text x="748" y="132" class="label" text-anchor="middle">proposed moves</text>
+
+  <!-- controller -> safety (bus past the modules) -->
+  <path d="M845,172 V341" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- safety -> drones: the loop closes around the outside -->
+  <path d="M845,401 V448 H16 V141 H44" class="flow" marker-end="url(#arrow)"/>
+  <text x="560" y="441" class="label" text-anchor="middle">safe moves, flown by the drones</text>
+
+  <!-- mission layer -> tools -->
+  <path d="M1040,420 V474" stroke="#5b4a8f" stroke-width="1.8" fill="none" marker-end="url(#arrow-purple)"/>
+  <text x="1032" y="440" class="desc" text-anchor="end" style="fill:#5b4a8f;font-weight:600">scored and recorded</text>
+
+  <!-- training: rewards -> buffer -> critics -> actor -->
+  <path d="M282,311 H360 V359 H446" class="train" marker-end="url(#arrow-blue)"/>
+  <text x="321" y="302" class="label-blue" text-anchor="middle">experience</text>
+  <path d="M555,330 V290" class="train" marker-end="url(#arrow-blue)"/>
+  <path d="M555,228 V176" class="train" marker-end="url(#arrow-blue)"/>
+  <text x="566" y="189" class="label-blue">improves the policy</text>
+</svg>
